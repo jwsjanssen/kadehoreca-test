@@ -1,0 +1,38 @@
+/* Medewerkers en codes (admin.js). Kleuren en maten komen uit basis.css. */
+.mw-head{align-items:flex-end;flex-wrap:wrap;gap:10px}
+.mw-h{margin:8px 0 0;font-size:16px}
+.mw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.mw-node{display:flex;flex-direction:column;gap:8px}
+.mw-add{min-height:38px;padding:6px 10px;font-size:14px}
+.mw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mw-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:var(--r);padding:8px 10px;min-height:44px}
+.mw-row:hover{border-color:var(--control)}
+.mw-row > span:first-child{flex:1;min-width:0;font-weight:600}
+.mw-row small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.mw-row.off{opacity:.6}
+.mw-none{margin:0;font-size:14px}
+.mw-old{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.mw-old .btn{min-height:36px;padding:4px 10px;font-size:13px}
+.mw-fs{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:8px}
+.mw-fs legend{font-weight:600;font-size:14px;padding:0 4px}
+.mw-fg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.mw-fg b{width:100%;font-size:13px;color:var(--muted)}
+.mw-chk{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:15px}
+.mw-chk input{width:20px;height:20px}
+.mw-code{max-width:140px;font-size:20px;letter-spacing:.2em;text-align:center}
+.mw-show{font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:.2em;text-align:center;margin:8px 0}
+.mw-del{margin-left:auto}
+.mw-uitleg ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+
+/* logboek: afdelingen en Gericht aan */
+.lbl-card{display:flex;flex-direction:column;gap:14px}
+.lbl{display:flex;flex-direction:column;gap:6px}
+.lbl small{font-size:12.5px}
+.lbl-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r)}
+.lbl-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 12px;min-height:44px}
+.lbl-list li + li{border-top:1px solid var(--line)}
+.lbl-btns{display:flex;gap:2px;flex:none}
+.lbl-b{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:17px;cursor:pointer}
+.lbl-b:hover:not(:disabled){background:var(--surface-2)}
+.lbl-b:disabled{opacity:.3;cursor:default}
+.lbl-add .input{flex:1;min-width:0}

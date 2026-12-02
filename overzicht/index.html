@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<script>
+/* Altijd de beveiligde versie: wie via http binnenkomt op het eigen domein gaat door naar https://www. */
+if(location.protocol==='http:'&&/(^|\.)kadehoreca\.nl$/.test(location.hostname))location.replace('https://www.kadehoreca.nl'+location.pathname+location.search+location.hash);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Overzicht">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E5A6E'/%3E%3Cpath d='M18 10h28v44l-5-4-5 4-4-4-4 4-5-4-5 4z M24 20h16v4H24z M24 29h16v4H24z M24 38h10v4H24z' fill='%23fff' fill-rule='evenodd'/%3E%3C/svg%3E">
+<title>Overzicht</title>
+<script src="../i18n.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../basis.css">
+<link rel="stylesheet" href="../menu.css">
+<link rel="stylesheet" href="../overzicht.css">
+</head>
+<body data-module="overzicht">
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Overzicht</span></div>
+    <div class="seg soft" id="locseg" role="group" aria-label="Locatie"></div>
+  </div>
+  <nav class="wrap tabs" aria-label="Onderdelen">
+    <a href="#overzicht">Overzicht</a><a href="#producten">Alle producten</a>
+  </nav>
+</header>
+<main class="wrap" id="view">
+  <div class="empty"><h3>Overzicht laden…</h3><p>Tellingen, facturen en kassarapporten worden opgehaald.</p></div>
+</main>
+<div id="modal" hidden></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../plekken.js"></script>
+<script src="../config.js"></script>
+<script>window.DV_PREFIXES=['catalog','counts','inkooplog','verkoop'];window.DV_TITLE='Overzicht';</script>
+<script src="../backend.js"></script>
+<script src="../kade.js"></script>
+<script src="../overzicht.js"></script>
+<script src="../menu.js"></script>
+</body>
+</html>
