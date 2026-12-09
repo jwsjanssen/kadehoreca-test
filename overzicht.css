@@ -1,0 +1,29 @@
+/* Overzicht per locatie (overzicht.js). Kleuren en maten komen uit basis.css; de tabel is .ptbl. */
+.ov-head{align-items:flex-end;flex-wrap:wrap;gap:10px}
+.ov-stats .v{white-space:nowrap}
+.ov-h{margin:6px 0 0;font-size:16px}
+.ov-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ov-af{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ov-af > div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ov-af .btn{flex:none}
+.ov-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ov-dept h3{margin:0}
+.ov-dept p.muted{margin:0;font-size:13.5px}
+.ov-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.ov-dl div{min-width:0}
+.ov-dl dt{font-size:12.5px;color:var(--muted)}
+.ov-dl dd{margin:2px 0 0;font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.15}
+.ov-dl dd small{display:block;font-family:var(--font-text);font-size:12px;font-weight:400;color:var(--muted)}
+.ov-filter{align-items:center;gap:10px;flex-wrap:wrap}
+.ov-chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:44px}
+.ov-chk input{width:20px;height:20px}
+.ov-tbl tr.ov-cat th{background:var(--surface-2);color:var(--ink);text-transform:none;letter-spacing:0;font-size:13px;padding:7px 10px;border-top:1px solid var(--line)}
+.ov-tbl .pill{font-size:11.5px;padding:1px 7px}
+.ov-uitleg ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+@media (max-width:520px){
+  .ov-stats .v{font-size:19px}
+  .ov-stats .stat{padding:10px 8px}
+  .ov-af{flex-direction:column;align-items:stretch}
+  .ov-dl dd{font-size:16px}
+  .ov-head .seg{width:100%}.ov-head .seg button{flex:1;padding:8px 6px}
+}
