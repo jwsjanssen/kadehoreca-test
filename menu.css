@@ -1,0 +1,203 @@
+/* Menu bovenaan (menu.js): knop linksboven in de kop, uitklappend paneel met alle pagina's.
+   Gebruikt de kleuren van de pagina zelf (--accent, --surface, ...). */
+.top.has-menu .brand-mark{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;height:40px;min-width:40px;padding:0 12px;border:0;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;flex:none}
+.menu-ico{display:inline-flex;flex-direction:column;gap:4px;width:18px}
+.menu-ico i{display:block;height:2px;border-radius:2px;background:currentColor}
+.menu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.menu-panel{position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;background:rgba(15,10,8,.45);padding-top:8px}
+.menu-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));max-width:440px;max-height:calc(100dvh - var(--menu-top,80px) - 16px);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 32px rgba(15,10,8,.22)}
+.menu-group{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:10px 8px 2px;border-top:1px solid var(--line);margin-top:4px}
+.menu-group:first-child{padding-top:4px;border-top:0;margin-top:0}
+.menu-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px;min-height:44px;border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.menu-link b{display:block;font-size:15px}
+.menu-link small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.menu-link:hover{background:var(--surface-2)}
+.menu-link[aria-current="page"]{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
+.menu-here{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.menu-plek{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start;gap:8px;padding:4px 8px;border-radius:var(--r)}
+.menu-plek b{font-size:14px;line-height:32px;overflow-wrap:anywhere}
+.menu-plek.cur{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
+.menu-chips{display:flex;gap:5px;flex-wrap:wrap}
+.menu-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 9px;border:1px solid var(--control);border-radius:99px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--surface);white-space:nowrap}
+.menu-chip:hover{background:var(--surface-2)}
+.menu-chip[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.menu-go{font-size:20px;color:var(--muted);line-height:1}
+.menu-locs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-2);border-radius:var(--r);padding:3px;margin:6px 8px 2px}
+.menu-locs button{border:0;border-radius:calc(var(--r) - 2px);min-height:40px;font-weight:700;font-size:14px;letter-spacing:.04em;background:transparent;color:var(--muted)}
+.menu-locs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.menu-sublabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:12px 8px 2px}
+.menu-afd summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 8px;border-radius:var(--r);cursor:pointer;font-size:15px}
+.menu-afd summary::-webkit-details-marker{display:none}
+.menu-afd summary::after{content:'›';font-size:20px;line-height:1;color:var(--muted);transition:transform .15s}
+.menu-afd[open] summary::after{transform:rotate(90deg)}
+.menu-afd summary:hover{background:var(--surface-2)}
+.menu-afd summary:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.menu-subs{display:flex;flex-direction:column;margin:0 0 6px 14px;padding-left:8px;border-left:1px solid var(--line)}
+.menu-sub{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:var(--r);text-decoration:none;color:var(--ink);font-size:14.5px}
+.menu-sub:hover{background:var(--surface-2)}
+.menu-sub[aria-current="page"]{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+
+/* smalle telefoon: alleen het icoon, en de kop iets compacter zodat alles op één regel blijft */
+@media (max-width:479px){
+  .menu-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menu-btn{padding:0;justify-content:center}
+  .top.has-menu .top-in{gap:8px}
+  .top.has-menu .brand{gap:8px}
+  .top.has-menu .brand-name{font-size:16px}
+  .top.has-menu .seg button{padding:8px 8px;font-size:13px}
+  .top.has-menu .where{padding:7px 9px;font-size:13px}
+}
+@media (max-width:374px){
+  .menu-btn{height:38px;min-width:38px}
+  .top.has-menu .top-in{gap:6px}
+  .top.has-menu .brand{gap:7px}
+  .top.has-menu .seg button{padding:8px 7px}
+}
+
+/* balk van de testversie (backend.js zet hem bovenin de kop) */
+.testbar{background:var(--warn-bg);color:var(--warn);font-size:12.5px;font-weight:700;text-align:center;padding:5px 12px;border-bottom:1px solid var(--line)}
+
+/* ingelogd als: onderaan het menu */
+.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;padding:6px 8px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.menu-foot b{color:var(--ink)}
+.menu-out,.linkbtn{border:0;background:transparent;padding:6px 0;min-height:36px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* inlogscherm: eerst locatie, dan afdeling, dan code */
+.gate-opts{display:flex;flex-direction:column;gap:10px}
+.gate-card .gate-opt{min-height:56px;font-size:17px;font-weight:700;text-align:center}
+.gate-loc[data-loc="floats"]{background:var(--floats);border-color:var(--floats);color:var(--on-accent)}
+.gate-loc[data-loc="altstadt"]{background:var(--altstadt);border-color:var(--altstadt);color:var(--on-accent)}
+.gate-mgmt{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.gate-who{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface-2);border-radius:var(--r);padding:10px 12px}
+.gate-back{border:0;background:transparent;padding:6px 0;min-height:36px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+
+/* startpagina */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.tile{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--control)}
+.tile b{display:block;font-family:var(--font-display);font-size:18px}
+.tile small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.plekcard{padding:6px}
+.startfoot{font-size:13.5px}
+
+/* --- overzicht (startpagina): per onderdeel wat er nog openstaat --- */
+.where-link{cursor:pointer}
+.where-link:hover{filter:brightness(1.12)}
+.where-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ovsum{font-size:15px}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:start}
+.ovcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--good);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.ovcard.warn{border-left-color:var(--warn)} .ovcard.bad{border-left-color:var(--bad)}
+.ovcard:hover{border-color:var(--control)}
+.ovcard.warn:hover{border-left-color:var(--warn)} .ovcard.bad:hover{border-left-color:var(--bad)} .ovcard:not(.warn):not(.bad):hover{border-left-color:var(--good)}
+.ovhead{display:flex;align-items:center;gap:10px;padding:14px 14px 12px}
+.ovhead > span:first-child{flex:1;min-width:0}
+.ovhead b{display:block;font-family:var(--font-display);font-size:19px}
+.ovhead small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.ovlines{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ovline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;font-size:14px}
+.ovline + .ovline{border-top:1px dashed var(--line)}
+.ovline > span:first-child{min-width:0;overflow-wrap:anywhere}
+.ovline small{color:var(--muted);font-size:12.5px;margin-left:4px;white-space:nowrap}
+.ovname{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-height:38px}
+.ovname:hover b{text-decoration:underline;text-underline-offset:3px}
+.ovchip b{font-weight:700;margin-left:5px}
+.ovchip.good{border-color:var(--good);color:var(--good)} .ovchip.warn{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)} .ovchip.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+
+/* startpagina management: eerst wat aandacht nodig heeft, dan per locatie één regel per afdeling */
+.ov-att h3,.ov-loc h3{font-size:16px;margin:0 0 4px}
+.ov-loc h3 .muted{font-family:var(--font-text);text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+.ov-arow,.ov-row{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ov-att h3 + .ov-arow,.ov-loc h3 + .ov-row{border-top:0}
+.ov-arow:hover,.ov-row:hover{background:var(--surface-2)}
+.ov-arow{display:grid;grid-template-columns:10px minmax(0,190px) minmax(0,1fr) auto}
+.ov-arow b{font-size:14px}
+.ov-what{flex:1;min-width:0;font-size:14px}
+.ov-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.ov-dot.bad{background:var(--bad)} .ov-dot.warn{background:var(--warn)} .ov-dot.good{background:var(--good)}
+.ov-allok,.ov-bij{display:flex;align-items:center;gap:10px;margin:0;padding:10px 4px;font-size:14px;color:var(--muted)}
+.ov-bij{border-top:1px solid var(--line)}
+.ov-locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;align-items:start}
+.ov-row b{flex:none;width:112px;font-size:15px;overflow-wrap:anywhere}
+.ov-bar{flex:0 0 72px;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.ov-bar i{display:block;height:100%;background:var(--good);border-radius:4px}
+.ov-nobar{background:transparent}
+.ov-st{flex:1;min-width:0;text-align:right;font-size:13.5px;color:var(--muted)}
+.ov-st > span{white-space:nowrap}
+body[data-module="start"] .wrap{max-width:1120px}
+.ov-st .pill,.ov-row > .pill{margin-left:auto}
+.ov-row > .pill{flex:none}
+.ov-extra{border-top:1px solid var(--line);margin-top:2px}
+.ov-small{min-height:44px}
+.ov-small b{font-size:14px}
+.ov-extra .ov-row:first-child{border-top:0}
+@media (max-width:479px){
+  .ov-locs{grid-template-columns:1fr}
+  .ov-arow{grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px}
+  .ov-what{grid-column:2/3;grid-row:2;color:var(--muted)}
+  .ov-row b{width:auto;flex:1 1 auto;overflow-wrap:normal}
+  .ov-bar{display:none}
+  .ov-st{flex:0 1 auto;max-width:62%}
+}
+/* startpagina van één afdeling: nu te doen, overdracht en logboek, kleine cijfers, klaar en later */
+.rp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.rp-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rp-card{padding:12px 14px}
+.rp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px;min-height:34px}
+.rp-hd h3{font-size:16px;margin:0}
+.rp-hd .btn{flex:none;white-space:nowrap}
+.rp-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rp-hd + .rp-row,.rp-hd + .rp-ho .rp-row{border-top:0}
+a.rp-row:hover{background:var(--surface-2)}
+.rp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rp-t b{font-size:15px}
+.rp-t small{color:var(--muted);font-size:13px}
+.rp-txt{font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.rp-txt .pill{font-size:11.5px;padding:1px 7px;min-height:0;vertical-align:1px}
+.rp-go{flex:none;font-size:13.5px;font-weight:600;color:var(--control);white-space:nowrap}
+.rp-n{flex:none;width:44px;text-align:right;font-size:13.5px;color:var(--muted)}
+.rp-row .ov-bar{flex:0 0 80px}
+.rp-foot{min-height:44px;font-size:13.5px;color:var(--muted)}
+.rp-foot .rp-t{display:block}
+.rp-ho{border-top:1px solid var(--line);background:var(--warn-bg);margin:0 -14px;padding:0 14px}
+.rp-ho.late{background:var(--bad-bg)}
+.rp-hd + .rp-ho{border-top:0}
+.rp-ho + .rp-row{border-top:0}
+.rp-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.rp-hoform{display:flex;flex-direction:column;gap:8px;padding:0 0 12px 20px}
+.rp-hoform textarea{width:100%}
+.rp-naam{display:flex;align-items:center;gap:10px;font-size:14px}
+.rp-naam .input{flex:1;max-width:260px}
+.rp-hoform .rp-btns{justify-content:flex-start}
+.rp-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.rp-m{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.rp-m:hover{border-color:var(--control)}
+.rp-m b{font-family:var(--font-display);font-size:20px}
+.rp-m span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.rp-line{display:flex;align-items:flex-start;gap:10px;padding:4px 2px;font-size:14px;color:var(--muted);text-decoration:none}
+.rp-line:hover{color:var(--ink)}
+.rp-ico{flex:none;width:18px;text-align:center;font-weight:700}
+.rp-ico.good{color:var(--good)}
+.rp-links{display:flex;flex-wrap:wrap;gap:8px}
+.rp .btn.small{min-height:36px;padding:0 12px;font-size:13.5px}
+.rp a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+@media (max-width:759px){.rp-grid{grid-template-columns:1fr}}
+@media (max-width:479px){
+  .rp-row .ov-bar{display:none}
+  .rp-go{display:none}
+  .rp-hoform{padding-left:0}
+  .rp-ho .rp-norow{flex-wrap:wrap}
+  .rp-ho .rp-btns{width:100%;justify-content:flex-start;padding-left:20px}
+}
+/* startpagina (overzicht management): chips rechts naast de naam zoals vroeger */
+.plekcard .menu-plek{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:8px 10px;min-height:50px}
+.plekcard .menu-plek b{line-height:inherit}
+.plekcard .menu-chips{justify-content:flex-end}
+.plekcard .menu-chip{min-height:38px;padding:0 11px;font-size:13.5px}
+/* telefoon: afdelingsnaam boven de knoppen, dan passen er meer knoppen op één regel */
+@media (max-width:479px){
+  .menu-card .menu-plek{grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 8px}
+  .menu-card .menu-plek b{line-height:1.3}
+}

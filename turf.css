@@ -1,0 +1,114 @@
+/* Turven (turf.js): grote tegels, snel aanslaan op telefoon en iPad */
+.tu{display:flex;flex-direction:column;gap:14px;padding:14px 0 90px}
+.tu .btn.small{min-height:36px;padding:0 12px;font-size:13.5px}
+.tu-tabs{align-self:stretch;display:flex}
+.tu-tabs button{flex:1}
+/* altijd drie tegels naast elkaar, op telefoon en iPad (Jan Willem, 17 december 2026) */
+.tu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tu-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;padding:10px 4px;border:0;border-radius:14px;background:var(--kl,#E3DFDA);color:#231D1A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.tu-tile:active{transform:scale(.96)}
+.tu-tile.flash{box-shadow:0 0 0 4px var(--accent)}
+.tu-ic{font-size:40px;line-height:1}
+.tu-naam{font-weight:700;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.tu-prijs{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.tu-badge{position:absolute;top:8px;right:8px;min-width:30px;height:30px;padding:0 8px;border-radius:99px;background:#231D1A;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.tu-last{display:flex;flex-direction:column;gap:8px}
+.tu-lhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tu-lhd h3{flex:1;font-size:16px}
+.tu-ll{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tu-ll li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);min-height:44px}
+.tu-ll li:first-child{border-top:0}
+.tu-none{margin:0}
+.tu-days{display:flex;gap:6px;flex-wrap:wrap}
+.tu-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tu-stats .card{display:flex;flex-direction:column;gap:2px}
+.tu-stats b{font-size:30px;font-variant-numeric:tabular-nums}
+.tu-tw{overflow-x:auto}
+.tu-t{width:100%;border-collapse:collapse;margin-top:8px}
+.tu-t th,.tu-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.tu-t th{font-size:13px;color:var(--muted)}
+.tu-t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tu-t tfoot td{font-weight:700;border-bottom:0}
+.tu-tic{display:inline-block;width:1.4em;text-align:center}
+.tu-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;align-items:start}
+.tu-two h3,.tu .card>h3{font-size:16px}
+.tu-bars{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tu-bars li{display:grid;grid-template-columns:48px 1fr 40px;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.tu-bars b{text-align:right}
+.tu-bar{height:14px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.tu-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tu-new{align-self:flex-start}
+.tu-form{display:flex;flex-direction:column;gap:12px}
+.tu-frow{display:flex;gap:10px;flex-wrap:wrap}
+.tu-frow .field{flex:1 1 220px}
+.tu-frow .tu-pf{flex:0 1 130px}
+.tu-icons{display:flex;flex-wrap:wrap;gap:6px}
+.tu-icons button{width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:26px;line-height:1;padding:0}
+.tu-icons button[aria-pressed="true"],.tu-kleuren button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);border-color:transparent}
+.tu-kleuren{display:flex;gap:8px;flex-wrap:wrap}
+.tu-kleuren button{width:44px;height:44px;border-radius:99px;border:1px solid var(--line)}
+.tu-fbtn{display:flex;gap:8px}
+.tu-plist{list-style:none;margin:0;padding:4px 16px;display:flex;flex-direction:column}
+.tu-plist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.tu-plist li:first-child{border-top:0}
+.tu-plist li.uit .tu-pic,.tu-plist li.uit .tu-pn{opacity:.5}
+.tu-pic{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;color:#231D1A}
+.tu-pn{flex:1;min-width:120px;font-weight:600}
+.tu-pn small{display:block;font-weight:400;color:var(--muted)}
+.tu-pa{display:flex;gap:6px;flex-wrap:wrap}
+.tu-hint{font-size:13.5px;margin:0}
+
+/* bestelling: de cijfers op de tegels zijn alleen wat nog bevestigd moet worden */
+.tu-tile.in{box-shadow:0 0 0 3px var(--ink)}
+.tu-tile.flash{box-shadow:0 0 0 4px var(--accent)}
+.tu-order{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);border:2px solid var(--accent)}
+.tu-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:30vh;overflow:auto}
+.tu-ol li{display:flex;align-items:center;gap:10px}
+.tu-on{flex:1;min-width:0}
+.tu-op{font-variant-numeric:tabular-nums;color:var(--muted)}
+.tu-opm{display:flex;gap:6px}
+.tu-opm button{width:44px;height:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font-size:22px;line-height:1;touch-action:manipulation}
+.tu-obtn{display:flex;gap:8px}
+.tu-ok{flex:1;min-height:58px;font-size:18px}
+.tu-tip{margin:0;text-align:center}
+/* aantal: 2–6 en ? (zelf invullen); geldt voor de volgende tik */
+.tu-mult{display:flex;align-items:center;gap:6px}
+.tu-mlabel{font-weight:600;color:var(--muted);margin-right:4px}
+.tu-mult>button{flex:1 1 0;min-width:0;max-width:80px;min-height:52px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.tu-mult>button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tu-ask{display:flex;gap:6px;flex:1 1 0;min-width:0;max-width:200px}
+.tu-ask .input{min-height:52px;font-size:20px;text-align:center;min-width:0}
+.tu-ask .btn{min-height:52px}
+.tu-mhint{margin:-6px 0 0;font-weight:600;color:var(--accent)}
+@media (max-width:520px){.tu-mlabel{display:none}}
+/* events */
+.tu-pick,.tu-evform{display:flex;flex-direction:column;gap:10px}
+.tu-evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tu-ev{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px;min-height:76px;border:2px solid var(--accent);border-radius:12px;background:var(--surface);touch-action:manipulation}
+.tu-ev b{font-size:18px}
+.tu-ev small{color:var(--muted)}
+.tu-evrow{display:flex;gap:8px;flex-wrap:wrap}
+.tu-evrow .input{flex:1 1 220px;min-height:52px;font-size:17px}
+.tu-evrow .btn{min-height:52px;font-size:16px}
+.tu-evbar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--r);padding:8px 12px}
+.tu-evname{flex:1;min-width:0;display:flex;flex-direction:column}
+.tu-evname small{color:var(--muted);font-size:12px}
+.tu-evname b{font-size:17px;overflow-wrap:anywhere}
+.tu-evhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tu-evhd>div{flex:1;min-width:180px}
+.tu-evhd p{margin:2px 0 0;font-size:13.5px}
+.tu-ask{flex:2 1 0;max-width:180px;gap:4px}
+.tu-ask .input{flex:1;width:0;padding:0 4px}
+.tu-ask .btn{padding:0 10px}
+.tu-ok{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.tu-ok small{font-size:13px;font-weight:600;opacity:.9}
+@media (max-width:520px){.tu-ol{max-height:22vh}}
+@media (min-width:600px){.tu-grid{gap:12px}.tu-tile{min-height:150px}.tu-ic{font-size:56px}.tu-naam{font-size:18px}}
+.tu-tile .tu-badge{top:6px;right:6px}
+/* volgorde slepen */
+.tu-sortc{display:flex;flex-direction:column;gap:8px}
+.tu-sort .tu-stile{cursor:grab;touch-action:none;min-height:96px}
+.tu-sort .tu-stile .tu-ic{font-size:34px}
+.tu-grip{position:absolute;top:4px;right:8px;font-size:18px;opacity:.45}
+.tu-stile.drag{opacity:.85;transform:scale(1.06);box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 3px var(--accent);z-index:2;cursor:grabbing}
+body.tu-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}

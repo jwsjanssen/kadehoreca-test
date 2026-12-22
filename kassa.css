@@ -1,0 +1,85 @@
+/* Kassa tellen (kassa.js); de foto's en knoppen delen de opmaak van het logboek (logboek.css) */
+.ks .btn.small,.ks .ks-sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.ks-form{display:flex;flex-direction:column;gap:14px}
+.ks-dagrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end}
+.ks-dagrow .field{min-width:170px}
+.ks-hint{font-size:13.5px;margin:0}
+.ks-sec{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 14px;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ks-sec legend{font-weight:600;padding:0 6px}
+.ks-r{display:flex;align-items:center;gap:10px}
+.ks-r label{flex:1;min-width:0}
+.ks-r label small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.ks-eur{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.ks-eur .input{width:130px;text-align:right;font-variant-numeric:tabular-nums}
+.ks-letter{width:18px;text-align:center;font-size:12px;color:var(--muted)}
+.ks-tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px}
+.ks-tel h4{margin:6px 0 2px;font-size:13px;color:var(--muted);font-weight:600}
+.ks-tr{display:grid;grid-template-columns:62px 44px 64px 44px 1fr;align-items:center;gap:6px;padding:3px 0}
+.ks-coin{font-weight:600;font-variant-numeric:tabular-nums}
+.ks-pm{min-height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font-size:22px;line-height:1;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.ks-pm:active{background:var(--control)}
+.ks-n{text-align:center;padding:0 4px;font-variant-numeric:tabular-nums}
+.ks-sub{text-align:right;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.ks-tr.ks-stempel{display:flex;align-items:center;gap:6px}
+.ks-tr.ks-stempel .ks-coin{flex:1;min-width:0}
+.ks-tr.ks-stempel .ks-pm{flex:none;width:44px}
+.ks-tr.ks-stempel .ks-n{flex:none;width:64px}
+.ks-tr>*{min-width:0}
+.ks-n{width:100%;box-sizing:border-box}
+.ks-total,.ks-env{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:16px}
+.ks-total b,.ks-env b{font-size:20px;font-variant-numeric:tabular-nums}
+.ks-env{background:var(--good-bg);border:0;border-radius:var(--r);padding:12px 14px}
+.ks-res{display:flex;flex-direction:column;gap:10px}
+.ks-rhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ks-rhd h3{margin:0;flex:1}
+.ks-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.ks-small{font-size:13.5px;color:var(--muted);margin:0}
+.ks-ok{margin:0;color:var(--good);font-weight:600}
+.ks-kluisbtn{align-self:flex-start}
+.ks-blind{margin:0}
+.ks-month,.ks-kluis{display:flex;flex-direction:column;gap:8px}
+.ks-month h3,.ks-kluis h3{margin:0}
+.ks-tots{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--muted)}
+.ks-tots b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ks-day{display:flex;align-items:center;gap:10px;width:100%;padding:9px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit}
+button.ks-day{cursor:pointer}
+.ks-d{width:96px;flex:none;font-weight:600}
+.ks-v{flex:1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-variant-numeric:tabular-nums}
+.ks-dayw.open>.ks-day{background:var(--surface-2)}
+.ks-dayw.open .menu-go{transform:rotate(90deg)}
+.ks-det{padding:4px 4px 14px;display:flex;flex-direction:column;gap:8px}
+.ks-tab{border-collapse:collapse;font-size:14px;max-width:440px}
+.ks-tab td{padding:3px 0;border-bottom:1px solid var(--line)}
+.ks-tab td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-left:16px}
+.ks-afform{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.ks-afform .ks-r .input[type=date]{width:auto}
+@media (max-width:520px){
+  .ks-tr{grid-template-columns:52px 44px 1fr 44px 70px}
+  .ks-tr.ks-stempel .ks-n{width:56px}
+  .ks-eur .input{width:110px}
+  .ks-d{width:78px}
+}
+@media print{.ks-pm,.ks-kluisbtn{display:none}}
+.ks .lb-addpic{display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
+.ks-split{border-collapse:collapse;font-size:14px;width:100%;max-width:520px;font-variant-numeric:tabular-nums}
+.ks-split th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.ks-split th:first-child,.ks-split td:first-child{text-align:left;font-weight:600}
+.ks-split td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.ks-split td:nth-child(3){background:var(--surface-2)}
+.ks-split tfoot td{font-weight:600;border-bottom:0}
+.ks-split .ks-kort td:nth-child(3){color:var(--warn);font-weight:600}
+.ks-split small{font-weight:400}
+.ks-calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px}
+.ks-det h4{margin:4px 0;font-size:13px;color:var(--muted);font-weight:600}
+.ks-calc{width:100%}
+.ks-calc tr.sum td{font-weight:600;border-top:2px solid var(--line)}
+.ks-calc tr.good td:last-child{color:var(--good)}
+.ks-calc tr.bad td:last-child{color:var(--bad)}
+.ks-calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px}
+.ks-det h4{margin:4px 0;font-size:13px;color:var(--muted);font-weight:600}
+.ks-calc{width:100%}
+.ks-calc tr.sum td{font-weight:600;border-top:2px solid var(--line)}
+.ks-calc tr.good td:last-child{color:var(--good)}
+.ks-calc tr.bad td:last-child{color:var(--bad)}
+.ks-calc td:last-child{white-space:nowrap;vertical-align:top}
+.ks .lb-fotobtn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start}

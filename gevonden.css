@@ -1,0 +1,24 @@
+/* Gevonden voorwerpen (gevonden.js); de knoppen, chips en foto's delen de opmaak van het logboek (logboek.css) */
+.gv-form{display:flex;flex-direction:column;gap:12px}
+.gv-row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.gv-row2 .field[hidden]{display:none}
+.gv-list{display:flex;flex-direction:column;gap:10px}
+.gv-e{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.gv-e.st-bewaard{border-left-color:var(--control)}
+.gv-e.over{border-left-color:var(--bad)}
+.gv-e:not(.st-bewaard){border-left-color:var(--good)}
+.gv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gv-wat{font-size:17px;overflow-wrap:anywhere}
+.gv-meta{margin:0;font-size:13.5px;color:var(--muted)}
+.gv-opg{margin:0;font-size:14.5px}
+.gv-btns{margin-top:4px}
+.gv-act{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:10px 12px;background:var(--surface-2);border-radius:var(--r)}
+.gv-q{font-size:13.5px}
+.gv-naam{display:flex;align-items:center;gap:10px;font-size:14px}
+.gv-naam .input{flex:1;max-width:260px}
+.gv .seg small{font-weight:500;margin-left:3px;color:var(--muted)}
+.gv .seg button{white-space:nowrap}
+@media (max-width:479px){
+  .gv .seg{display:flex;width:100%;flex-wrap:wrap}
+  .gv .seg button{flex:1 1 auto;padding:8px 9px;font-size:13.5px}
+}
